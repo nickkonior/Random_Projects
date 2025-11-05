@@ -1,0 +1,16 @@
+import phonenumbers
+from phonenumbers import geocoder
+import time, random
+
+def start_phone_tracer(target):
+    print(f"[*] Target : {target}")
+    print(f"[*] Initiating trace... ")
+    
+    p = phonenumbers.parse(target, None)
+    r = geocoder.description_for_number(p, "en")  # <-- Add language here
+    
+    print(f"[+] Location: {r}")
+    print("[+] Trace complete")
+
+start_phone_tracer("+30 6966666666")
+
